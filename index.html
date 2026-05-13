@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lombok Website</title>
+
+    <style>
+      /* RESET & BASE STYLES */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #f5f5f5;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 30px 60px;
+        z-index: 10;
+      }
+
+      .logo {
+        color: white;
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 35px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 15px;
+        letter-spacing: 1px;
+      }
+
+      .subscribe-btn {
+        border: 2px solid white;
+        padding: 10px 20px;
+      }
+
+      /* HERO SECTION */
+      .hero {
+        height: 100vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+          url("https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRyMS-NuAzDgshZVpMpGEWjaI5QYvgvKCrBL2ba9drAnfDf7z0v");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+      }
+
+      .hero-content h1 {
+        font-size: 120px;
+        font-weight: 900;
+        letter-spacing: 4px;
+      }
+
+      .hero-content p {
+        font-size: 30px;
+        margin-top: 10px;
+      }
+
+      .line {
+        width: 80px;
+        height: 4px;
+        background: white;
+        margin: 20px auto;
+      }
+
+      /* ARTICLES SECTION */
+      .articles {
+        padding: 100px 80px;
+        background: white;
+        text-align: center;
+      }
+
+      .articles h2 {
+        font-size: 60px;
+        margin-bottom: 20px;
+      }
+
+      .black-line {
+        width: 90px;
+        height: 4px;
+        background: black;
+        margin: 20px auto 60px;
+      }
+
+      .card-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        width: 300px;
+        background: white;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        transition: 0.4s;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      .card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .card-content {
+        padding: 30px;
+      }
+
+      .small-line {
+        width: 50px;
+        height: 3px;
+        background: black;
+        margin: 0 auto 25px;
+      }
+
+      .card-content p {
+        font-size: 24px;
+        line-height: 1.5;
+      }
+
+      /* ABOUT SECTION */
+      .about {
+        display: flex;
+        min-height: 100vh;
+        flex-wrap: wrap;
+      }
+
+      .about-image {
+        flex: 1;
+      }
+
+      .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .about-text {
+        flex: 1;
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px;
+      }
+
+      .about-content {
+        max-width: 500px;
+        text-align: center;
+      }
+
+      .about-content h2 {
+        font-size: 60px;
+        margin-bottom: 20px;
+      }
+
+      .about-content p {
+        margin-top: 30px;
+        font-size: 24px;
+        line-height: 1.8;
+        color: #333;
+      }
+
+      /* SUBSCRIBE SECTION (from Image) */
+      .subscribe {
+        padding: 100px 20px;
+        background-color: #f5f5f5;
+        text-align: center;
+      }
+
+      .subscribe h2 {
+        font-size: 50px;
+        letter-spacing: 5px;
+        margin-bottom: 10px;
+      }
+
+      .subscribe p {
+        font-size: 18px;
+        margin-bottom: 30px;
+        color: #333;
+      }
+
+      .subscribe-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .subscribe-form input {
+        width: 100%;
+        max-width: 400px;
+        padding: 15px;
+        border: none;
+        background: #e0e0e0;
+        text-align: center;
+        font-size: 16px;
+      }
+
+      .subscribe-form button {
+        background: none;
+        border: 2px solid #333;
+        padding: 10px 40px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .subscribe-form button:hover {
+        background: #333;
+        color: white;
+      }
+
+      /* FOOTER SECTION (from Image) */
+      .footer {
+        padding: 60px 80px;
+        background: white;
+      }
+
+      .footer-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 20px;
+        font-size: 24px;
+      }
+
+      .social-icons span {
+        cursor: pointer;
+        opacity: 0.7;
+        transition: 0.3s;
+      }
+
+      .social-icons span:hover {
+        opacity: 1;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: #333;
+        font-size: 14px;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        .hero-content h1 {
+          font-size: 70px;
+        }
+        .hero-content p {
+          font-size: 22px;
+        }
+        .navbar {
+          padding: 20px;
+        }
+        .nav-links {
+          gap: 15px;
+        }
+        .articles h2,
+        .about-content h2 {
+          font-size: 40px;
+        }
+        .card {
+          width: 100%;
+        }
+        .about {
+          flex-direction: column;
+        }
+        .footer-container {
+          flex-direction: column;
+          gap: 30px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">LO</div>
+      <div class="nav-links">
+        <a href="#about">ABOUT</a>
+        <a href="#articles">ARTICLES</a>
+        <a href="#subscribe" class="subscribe-btn">SUBSCRIBE</a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>LOMBOK</h1>
+        <p>HOLISTIC HEALTH & MORE</p>
+        <div class="line"></div>
+      </div>
+    </section>
+
+    <!-- ARTICLES SECTION -->
+    <section id="articles" class="articles">
+      <h2>LATEST ARTICLES</h2>
+      <div class="black-line"></div>
+      <div class="card-container">
+        <!-- Card 1 -->
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1511936606692-5e0d73f6b638?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Yoga"
+          />
+          <div class="card-content">
+            <div class="small-line"></div>
+            <p>How to use mindfulness in your everyday life.</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1624817670169-57a1245cf3f1?q=80&w=1965&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Meditation"
+          />
+          <div class="card-content">
+            <div class="small-line"></div>
+            <p>Exploring the spirit and the body balance.</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1536431311719-398b6704d4cc?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Nature"
+          />
+          <div class="card-content">
+            <div class="small-line"></div>
+            <p>The healing power of the great outdoors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about">
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1621849400072-f554417f7051?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt="About Health"
+        />
+      </div>
+      <div class="about-text">
+        <div class="about-content">
+          <h2>ABOUT</h2>
+          <div class="black-line"></div>
+          <p>
+            Holistic health is an approach to healthcare that considers the
+            whole person—body, mind, spirit, and emotions—in the pursuit of
+            optimal health and wellness. It emphasizes the interconnectedness of
+            these aspects and seeks to address imbalances or disharmonies that
+            may arise within them.Holistic health practitioners may include
+            naturopathic doctors, integrative medicine physicians, holistic
+            nurses, chiropractors, acupuncturists, nutritionists, and various
+            types of therapists (such as massage therapists, psychotherapists,
+            and energy healers).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBSCRIBE SECTION -->
+    <section id="subscribe" class="subscribe">
+      <h2>SUBSCRIBE</h2>
+      <p>Sign-Up to our Newsletter</p>
+      <form class="subscribe-form">
+        <input type="email" placeholder="Your email" required />
+        <button type="submit">SUBMIT</button>
+      </form>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="social-icons">
+          <span><i class="fab fa-instagram"></i></span>
+          <span><i class="fab fa-twitter"></i></span>
+          <span><i class="fab fa-facebook-f"></i></span>
+          <span><i class="fab fa-github"></i></span>
+        </div>
+        <div class="footer-links">
+          <a href="#about">ABOUT</a>
+          <a href="#articles">ARTICLES</a>
+          <a href="#subscribe">SUBSCRIBE</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
